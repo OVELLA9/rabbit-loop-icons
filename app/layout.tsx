@@ -1,5 +1,17 @@
 import type { Metadata } from 'next'
 import './globals.css'
+// Text fonts for the icon canvas, served from this site (not Google) so visitors' IPs never go to Google.
+// Each keeps its real name ('Bebas Neue' etc.), which the canvas draws with.
+import '@fontsource/inter/700.css'
+import '@fontsource/poppins/700.css'
+import '@fontsource/montserrat/700.css'
+import '@fontsource/bebas-neue/400.css'
+import '@fontsource/oswald/700.css'
+import '@fontsource/playfair-display/700.css'
+import '@fontsource/space-grotesk/700.css'
+import '@fontsource/nunito/700.css'
+import '@fontsource/syne/800.css'
+import '@fontsource/dm-serif-display/400.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://icons.rabbit-loop.com'),
@@ -27,12 +39,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@700&family=Montserrat:wght@700&family=Nunito:wght@700&family=Oswald:wght@700&family=Playfair+Display:wght@700&family=Poppins:wght@700&family=Space+Grotesk:wght@700&family=Syne:wght@800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-      </head>
+      <head />
       <body className="min-h-screen bg-[#0a0a0a] text-white antialiased">
         <script
           type="application/ld+json"

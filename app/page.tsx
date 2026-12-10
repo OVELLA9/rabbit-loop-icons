@@ -1,6 +1,7 @@
-import { getSession, isPremiumUser, registerConnectedApp } from '@/lib/session'
+import { getSession } from '@/lib/session'
 import IconBuilder from '@/components/IconBuilder'
 import HeartbeatTracker from '@/components/HeartbeatTracker'
+import RegisterApp from '@/components/RegisterApp'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,12 +10,12 @@ const APP_URL  = process.env.NEXT_PUBLIC_APP_URL  ?? 'https://icons.rabbit-loop.
 
 export default async function Page() {
   const user    = await getSession()
-  const premium = user ? await isPremiumUser(user.id) : false
-  if (user) registerConnectedApp(user.id)
+  const premium = user?.premium ?? false
 
   return (
     <div className="min-h-screen flex flex-col">
       <HeartbeatTracker />
+      <RegisterApp signedIn={!!user} />
 
       {/* Header */}
       <header className="border-b border-white/[0.06] px-4 sm:px-8 py-4 flex items-center justify-between">

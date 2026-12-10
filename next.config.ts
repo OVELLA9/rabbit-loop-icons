@@ -14,7 +14,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self'",
       "img-src 'self' data: https://auth.rabbit-loop.com",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+      "connect-src 'self' https://auth.rabbit-loop.com https://*.supabase.co wss://*.supabase.co",
       "frame-ancestors 'none'",
       "form-action 'self'",
     ].join('; '),

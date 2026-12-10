@@ -1,9 +1,14 @@
 import { cookies } from 'next/headers'
-import { createClient } from '@supabase/supabase-js'
+
+// Icon Builder has NO master database key. Everything it needs about the signed-in person comes from
+// the sign-in site (auth.rabbit-loop.com/api/auth/session), which also says whether they have Premium.
+// "Recently used" and the live-users heartbeat are sent from the browser to the sign-in site too
+// (components/RegisterApp.tsx, components/HeartbeatTracker.tsx).
 
 export interface SessionUser {
-  id:    string
-  email: string
+  id:      string
+  email:   string
+  premium: boolean
 }
 
 export async function getSession(): Promise<SessionUser | null> {
@@ -18,42 +23,9 @@ export async function getSession(): Promise<SessionUser | null> {
 
     if (!res.ok) return null
     const data = await res.json()
-    return data.user ?? null
+    if (!data.user) return null
+    return { id: data.user.id, email: data.user.email, premium: data.user.premium === true }
   } catch {
     return null
-  }
-}
-
-function adminClient() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  )
-}
-
-export async function registerConnectedApp(userId: string): Promise<void> {
-  try {
-    await adminClient().from('connected_apps').upsert({
-      user_id:   userId,
-      app_name:  'Icon Builder',
-      app_url:   'https://icons.rabbit-loop.com',
-      last_seen: new Date().toISOString(),
-    }, { onConflict: 'user_id,app_url' })
-  } catch {
-    // Non-fatal — don't block the page
-  }
-}
-
-export async function isPremiumUser(userId: string): Promise<boolean> {
-  try {
-    const { data } = await adminClient()
-      .from('subscriptions')
-      .select('status')
-      .eq('user_id', userId)
-      .in('status', ['active', 'trialing', 'gifted'])
-      .maybeSingle()
-    return !!data
-  } catch {
-    return false
   }
 }

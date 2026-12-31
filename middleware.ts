@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
+import { anonClient } from '@/lib/supabase'
 
 const SKIP_EXACT    = new Set(['/favicon.ico', '/robots.txt', '/sitemap.xml'])
 const SKIP_PREFIXES = ['/_next/', '/maintenance']
@@ -15,10 +15,7 @@ async function isMaintenanceMode(): Promise<boolean> {
   if (_cache && Date.now() < _cache.expires) return _cache.maintenance
 
   try {
-    const db = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    )
+    const db = anonClient()
     const { data } = await db
       .from('system_config')
       .select('maintenance_mode')

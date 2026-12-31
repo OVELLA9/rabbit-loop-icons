@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
-import { createClient } from '@supabase/supabase-js'
+import { anonClient } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Maintenance — Icon Builder' }
 
 async function getMessage(): Promise<string | null> {
   try {
-    const db = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    )
+    const db = anonClient()
     const { data } = await db
       .from('system_config')
       .select('maintenance_message')
